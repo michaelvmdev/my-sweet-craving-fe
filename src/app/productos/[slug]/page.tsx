@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import pool from "@/lib/db";
+import { productImages } from "@/lib/product-images";
 import ImageCarousel from "./ImageCarousel";
 
 const WA_BASE = "https://wa.me/51967636632";
@@ -69,7 +70,7 @@ export default async function ProductPage({
                 Oferta
               </span>
             )}
-            <ImageCarousel images={p.images} name={p.name} />
+            <ImageCarousel images={productImages(slug, p.images)} name={p.name} />
           </div>
 
           {/* Info */}

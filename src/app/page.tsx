@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import pool from "@/lib/db";
+import { productImages } from "@/lib/product-images";
 
 const WA_BASE = "https://wa.me/51967636632";
 
@@ -206,7 +207,7 @@ export default async function HomePage() {
                   <Link href={`/productos/${product.slug}`} className="block">
                     <div className={`relative h-44 bg-gradient-to-br ${gradient}`}>
                       <Image
-                        src={product.cover_image ?? "/product_image_not_found.webp"}
+                        src={product.cover_image ?? productImages(product.slug, [])[0] ?? "/product_image_not_found.webp"}
                         alt={product.name}
                         fill
                         sizes="(max-width: 640px) 100vw, 25vw"

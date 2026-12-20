@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import pool from "@/lib/db";
+import { productImages } from "@/lib/product-images";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -50,5 +51,8 @@ export async function GET(request: Request) {
     params
   );
 
-  return NextResponse.json(rows);
+  return NextResponse.json(rows.map(product => ({
+    ...product,
+    images: productImages(product.slug, product.images),
+  })));
 }
