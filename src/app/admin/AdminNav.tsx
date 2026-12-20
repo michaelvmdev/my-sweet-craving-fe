@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 const items = [
   { href: "/admin", label: "Inicio", icon: "🏠", exact: true },
+  { href: "/admin/pedidos", label: "Pedidos", icon: "📋", exact: false },
   { href: "/admin/productos", label: "Productos", icon: "🍰", exact: false },
   { href: "/admin/productos/nuevo", label: "Nuevo producto", icon: "➕", exact: true },
 ];

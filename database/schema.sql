@@ -3,6 +3,7 @@
 -- Motor      : PostgreSQL 14+
 -- Empresa    : The Lions S.A.C.
 -- Marca      : El Dulce Antojo
+-- Para habilitar pedidos, ejecutar también orders.sql después de este archivo.
 -- ================================================================
 -- Tablas principales
 --   users, categories, sub_categories, products, configuration

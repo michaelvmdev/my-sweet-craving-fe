@@ -15,6 +15,12 @@ export default async function AdminHome() {
 
   const cards = [
     {
+      href: "/admin/pedidos",
+      icon: "📋",
+      title: "Pedidos",
+      text: "Registra pedidos y revisa las entregas pendientes.",
+    },
+    {
       href: "/admin/productos",
       icon: "🍰",
       title: "Productos",
