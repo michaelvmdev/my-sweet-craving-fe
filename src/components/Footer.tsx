@@ -5,7 +5,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1C0E08] text-white">
+    <footer className="bg-[#1C0E08] bg-[url('/luces.svg')] bg-top bg-repeat-x text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
@@ -13,10 +13,11 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#B8914A]/40">
                 <Image
-                  src="/logo.png"
+                  src="/logo-navidad-v2.png"
                   alt="Mi Dulce Antojo"
                   fill
-                  className="object-cover"
+                  sizes="48px"
+                  className="object-contain"
                 />
               </div>
               <div>
@@ -42,6 +43,7 @@ export default function Footer() {
                 { href: "/", label: "Inicio" },
                 { href: "/nosotros", label: "Quiénes Somos" },
                 { href: "/productos", label: "Productos" },
+                { href: "/navidad", label: "Navidad" },
                 { href: "/contacto", label: "Contacto" },
               ].map((link) => (
                 <li key={link.href}>

@@ -1,5 +1,36 @@
 @import "tailwindcss";
 
+.christmas-corners {
+  position: relative;
+}
+
+.christmas-corners::before,
+.christmas-corners::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: min(28%, 11rem);
+  aspect-ratio: 12 / 5;
+  background: url("/pino.svg") no-repeat center / contain;
+  pointer-events: none;
+}
+
+.christmas-corners::before {
+  left: 0;
+}
+
+.christmas-corners::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+@media (min-width: 1024px) {
+  .christmas-corners::before,
+  .christmas-corners::after {
+    width: min(20%, 15rem);
+  }
+}
+
 @theme {
   --color-brand: #B8914A;
   --color-brand-light: #F4EEE6;

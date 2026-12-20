@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-160 -160 640 640">
+  <defs>
+    <radialGradient id="berry" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#ef8271"/>
+      <stop offset=".65" stop-color="#be4143"/>
+      <stop offset="1" stop-color="#8a252a"/>
+    </radialGradient>
+    <radialGradient id="pine" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#90af88"/>
+      <stop offset=".65" stop-color="#48765d"/>
+      <stop offset="1" stop-color="#285440"/>
+    </radialGradient>
+    <path id="star" d="M0-13Q1-1 9 0Q1 1 0 13Q-1 1-9 0Q-1-1 0-13" fill="#d4a752"/>
+    <g id="bauble">
+      <circle cy="-29" r="4" fill="none" stroke="#b8914a" stroke-width="1.5"/>
+      <rect x="-7" y="-28" width="14" height="8" rx="2" fill="#c39a50"/>
+      <circle r="23"/>
+      <path d="M-22-5Q0 3 22-5M-22 4Q0 12 22 4" fill="none" stroke="#ffe4ab" stroke-width="1.5"/>
+      <path d="M-15-11Q-12-16-6-17" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-15 1h1M-8 3h1M0 4h1M8 3h1M15 1h1" stroke="#ffe4ab" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g stroke="#c7a368" fill="none">
+    <path d="M-18-160V30M37-160V-8M298-160V-9"/>
+  </g>
+  <use href="#bauble" transform="translate(-18 62)" fill="url(#berry)"/>
+  <use href="#bauble" transform="translate(298 16) scale(.8)" fill="url(#pine)"/>
+  <use href="#star" transform="translate(37 3) scale(1.3)"/>
+  <use href="#star" x="-35" y="207"/>
+  <use href="#star" transform="translate(-17 226) scale(.5)"/>
+  <use href="#star" x="34" y="308"/>
+  <use href="#star" transform="translate(276 300) scale(.7)"/>
+  <use href="#star" transform="translate(239 -24) scale(.6)"/>
+  <use href="#star" transform="translate(-3 109) scale(.6)"/>
+</svg>

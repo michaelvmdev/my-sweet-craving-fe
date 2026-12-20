@@ -9,6 +9,7 @@ const navLinks = [
   { href: "/", label: "Inicio" },
   { href: "/nosotros", label: "Quiénes Somos" },
   { href: "/productos", label: "Productos" },
+  { href: "/navidad", label: "Navidad" },
   { href: "/contacto", label: "Contacto" },
 ];
 
@@ -21,16 +22,26 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+          <Link href="/" className="relative flex items-center gap-3 shrink-0">
             <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#B8914A]/40">
               <Image
-                src="/logo.png"
+                src="/logo-navidad-v2.png"
                 alt="Mi Dulce Antojo"
                 fill
-                className="object-cover"
+                sizes="48px"
+                className="object-contain"
                 priority
               />
             </div>
+            <svg aria-hidden="true" viewBox="0 0 36 28" className="absolute -top-2 left-7 w-7">
+              <path fill="#326047" d="M14 18Q13 12 7 14Q9 8 1 3Q9 6 12 1Q12 8 18 7Q15 12 14 18Z" />
+              <path fill="#518064" d="M14 18Q20 14 19 8Q25 11 34 6Q29 13 34 16Q27 15 27 22Q22 17 14 18Z" />
+              <g fill="#B53537" stroke="#FFE3BD">
+                <circle cx="11" cy="18" r="4.5" />
+                <circle cx="19" cy="17" r="4.5" />
+                <circle cx="16" cy="23" r="4.5" />
+              </g>
+            </svg>
             <div className="hidden sm:block">
               <p className="font-serif text-lg font-medium text-[#1C0E08] leading-tight">
                 Mi Dulce Antojo
@@ -42,7 +53,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-3 lg:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

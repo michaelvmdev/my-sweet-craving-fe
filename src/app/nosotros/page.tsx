@@ -13,7 +13,7 @@ export default function NosotrosPage() {
   return (
     <>
       {/* ── HERO ── */}
-      <section className="bg-gradient-to-br from-[#FDF6F0] to-rose-50 py-16 lg:py-24">
+      <section className="christmas-corners bg-gradient-to-br from-[#FDF6F0] to-rose-50 py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="inline-flex items-center gap-2 bg-rose-100 text-[#8B1A4A] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-5">
             ♥ Nuestra Historia
@@ -35,10 +35,11 @@ export default function NosotrosPage() {
             <div className="shrink-0">
               <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden shadow-xl ring-4 ring-rose-100 ring-offset-4">
                 <Image
-                  src="/logo.png"
+                  src="/logo-navidad-v2.png"
                   alt="Mi Dulce Antojo"
                   fill
-                  className="object-cover"
+                  sizes="(min-width: 640px) 288px, 256px"
+                  className="object-contain"
                 />
               </div>
             </div>

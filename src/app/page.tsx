@@ -96,7 +96,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ── HERO ── */}
-      <section className="bg-[#FAFAFA] py-16 lg:py-24 overflow-hidden">
+      <section className="christmas-corners bg-[#FAFAFA] py-16 lg:py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
             <div className="flex-1 text-center lg:text-left">
@@ -107,6 +107,10 @@ export default async function HomePage() {
                 El arte de
                 <br />
                 <em className="text-[#B8914A] not-italic">endulzar</em>
+                <span
+                  aria-hidden="true"
+                  className="inline-block ml-3 w-[0.72em] aspect-[8/9] rotate-12 bg-[url('/galleta.svg')] bg-contain bg-no-repeat align-baseline"
+                />
               </h1>
               <p className="text-[#1C0E08]/50 text-lg leading-relaxed mb-9 max-w-lg mx-auto lg:mx-0">
                 Tortas, cheesecakes, pies y bocaditos artesanales hechos con
@@ -130,9 +134,13 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="shrink-0 flex items-center justify-center">
+            <div className="relative shrink-0 flex items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[url('/navidad.svg')] bg-contain scale-200"
+              />
               <Image
-                src="/logo.png"
+                src="/logo-navidad-v2.png"
                 alt="Mi Dulce Antojo - Postres Artesanales"
                 width={400}
                 height={400}
@@ -336,7 +344,7 @@ export default async function HomePage() {
 
       {/* ── CTA BANNER ── */}
       <section className="py-16 lg:py-20 bg-[#FAFAFA]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center border border-[#B8914A]/30 py-14">
+        <div className="christmas-corners max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center border border-[#B8914A]/30 py-14">
           <p className="text-[#B8914A] font-medium text-xs tracking-[0.22em] uppercase mb-4">
             Eventos especiales
           </p>

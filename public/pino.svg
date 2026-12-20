@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <defs>
+    <radialGradient id="red" cx=".32" cy=".24" r=".8">
+      <stop stop-color="#ff9882"/><stop offset=".4" stop-color="#d6463b"/><stop offset="1" stop-color="#902023"/>
+    </radialGradient>
+    <radialGradient id="gold" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#fff7c9"/><stop offset=".5" stop-color="#efc574"/><stop offset="1" stop-color="#aa6a25"/>
+    </radialGradient>
+    <g id="needles" fill="none" stroke-linecap="round" stroke-width="1.8">
+      <path stroke="#264f3e" d="M0 0l14-10M3 0l15-7M6 0l16-4M9 0l18 1M12 0l14 6M0 0l13 10"/>
+      <path stroke="#598059" d="M5 0l13-12M8 0l14-9M5 0l15 9M9 0l12 12M14 0l11 9"/>
+      <path stroke="#91a16a" d="M14 0l12-6M13 0l14 4"/>
+    </g>
+    <g id="twig">
+      <path d="M0 0H82" stroke="#67502f" stroke-width="2"/>
+      <use href="#needles"/><use href="#needles" x="11"/><use href="#needles" x="22"/>
+      <use href="#needles" x="33"/><use href="#needles" x="44"/><use href="#needles" x="55"/>
+      <use href="#needles" transform="translate(68) scale(.85 .7)"/>
+      <use href="#needles" transform="translate(78) scale(.8 .4)"/>
+    </g>
+    <g id="berries" fill="url(#red)">
+      <circle cx="-6" cy="-3" r="6"/><circle cx="6" cy="-4" r="6"/><circle cy="6" r="7"/>
+    </g>
+    <path id="leaf" d="M0 0Q12-13 29-5Q16 7 0 0" fill="#c6a15b"/>
+  </defs>
+  <use href="#twig" transform="translate(-10 3) rotate(57)"/>
+  <use href="#twig" transform="translate(-5 -4) rotate(35) scale(1.2)"/>
+  <use href="#twig" transform="translate(18 3) rotate(15) scale(1.3)"/>
+  <use href="#twig" transform="translate(65 -3) rotate(7) scale(1.5)"/>
+  <use href="#twig" transform="translate(132 -8) rotate(14) scale(.85)"/>
+  <use href="#twig" transform="translate(44 1) rotate(27) scale(.95)"/>
+  <use href="#twig" transform="translate(-12 1) rotate(13)"/>
+  <path d="M35 31Q56 59 72 88M105 17Q132 37 166 37" fill="none" stroke="#bc9042" stroke-width="1.6"/>
+  <use href="#leaf" transform="translate(54 58) rotate(75) scale(.7)"/>
+  <use href="#leaf" transform="translate(62 70) rotate(36) scale(.65)"/>
+  <use href="#leaf" transform="translate(128 30) rotate(49) scale(.65)"/>
+  <use href="#leaf" transform="translate(146 36) rotate(20) scale(.85)"/>
+  <use href="#berries" x="32" y="32"/>
+  <use href="#berries" transform="translate(97 23) scale(.85)"/>
+  <use href="#berries" transform="translate(166 10) scale(.65)"/>
+  <g fill="url(#gold)">
+    <circle cx="14" cy="58" r="6"/><circle cx="68" cy="16" r="7"/>
+    <circle cx="78" cy="48" r="4"/><circle cx="136" cy="12" r="5"/>
+  </g>
+</svg>

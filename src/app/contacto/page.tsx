@@ -13,7 +13,7 @@ export default function ContactoPage() {
   return (
     <>
       {/* ── HERO ── */}
-      <section className="bg-gradient-to-br from-[#FDF6F0] to-rose-50 py-16 lg:py-24">
+      <section className="christmas-corners bg-gradient-to-br from-[#FDF6F0] to-rose-50 py-16 lg:py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="inline-flex items-center gap-2 bg-rose-100 text-[#8B1A4A] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-5">
             📞 Hablemos

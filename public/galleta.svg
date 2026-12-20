@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72">
+  <radialGradient id="dough" cy=".35" r=".72">
+    <stop stop-color="#f5bb75"/><stop offset="1" stop-color="#be692e"/>
+  </radialGradient>
+  <path fill="url(#dough)" stroke="#a65021" stroke-width="2" d="M22 29a15 15 0 1 1 20 0l10-4c10-4 15 10 5 14l-12 5 9 13c6 10-7 17-13 9l-9-12-9 12c-6 8-19 1-13-9l9-13-12-5c-10-4-5-18 5-14Z"/>
+  <g fill="#572812">
+    <circle cx="26" cy="15" r="2"/><circle cx="38" cy="15" r="2"/>
+  </g>
+  <g stroke="#fff8dd" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M26 21q6 7 12 0M16 28q-6 1-3 6t-4 5M48 28q6 1 3 6t4 5M13 55q5-2 6 3t6 4M51 55q-5-2-6 3t-6 4"/>
+  </g>
+  <path fill="#b92e32" d="M32 33Q19 22 21 33t11 2q13 10 11-2t-11 0"/>
+  <circle cx="32" cy="34" r="3" fill="#f6cb73"/>
+  <circle cx="32" cy="42" r="2.5" fill="#346049"/>
+  <circle cx="32" cy="49" r="2.5" fill="#b92e32"/>
+</svg>

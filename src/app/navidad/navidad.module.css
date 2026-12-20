@@ -1,0 +1,9 @@
+.hero {
+  color: #fff8e9;
+  background:
+    url("/luces.svg") repeat-x top center,
+    radial-gradient(circle at 10px 30px, #ffde992e 1px, transparent 2px) 0 0 / 77px 113px,
+    radial-gradient(circle at 70px 48px, #fff5d940 1px, transparent 1.8px) 0 0 / 129px 83px,
+    radial-gradient(ellipse at 70% 35%, #286448, #0a392e 70%, #082b25);
+  border-bottom: 4px solid #d9ab60;
+}

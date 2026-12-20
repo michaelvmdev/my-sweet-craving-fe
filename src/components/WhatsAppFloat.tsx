@@ -1,7 +1,15 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 export default function WhatsAppFloat() {
+  const message = usePathname() === "/navidad"
+    ? "¡Hola! Me gustaría consultar las cenas navideñas."
+    : "Hola! Me gustaría hacer un pedido de postres.";
+
   return (
     <a
-      href="https://wa.me/51967636632?text=Hola!%20Me%20gustaría%20hacer%20un%20pedido%20de%20postres."
+      href={`https://wa.me/51967636632?text=${encodeURIComponent(message)}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
