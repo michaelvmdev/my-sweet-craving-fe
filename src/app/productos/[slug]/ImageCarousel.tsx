@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isLabeledPhoto } from "@/lib/product-images";
 import { useState } from "react";
 
 export default function ImageCarousel({ images, name }: { images: string[]; name: string }) {
@@ -50,9 +51,9 @@ export default function ImageCarousel({ images, name }: { images: string[]; name
         </>
       )}
 
-      <span className="absolute bottom-3 left-3 text-[10px] text-white/90 bg-black/40 px-2 py-0.5 rounded z-10">
+      {!isLabeledPhoto(imgs[idx]) && <span className="absolute bottom-3 left-3 text-[10px] text-white/90 bg-black/40 px-2 py-0.5 rounded z-10">
         Imagen referencial
-      </span>
+      </span>}
     </div>
   );
 }

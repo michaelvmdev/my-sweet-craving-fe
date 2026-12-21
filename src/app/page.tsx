@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import pool from "@/lib/db";
-import { productImages } from "@/lib/product-images";
+import { isLabeledPhoto, productImages } from "@/lib/product-images";
 
 const WA_BASE = "https://wa.me/51967636632";
 
@@ -196,6 +196,7 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {featuredProducts.map((product) => {
+              const labeled = isLabeledPhoto(product.cover_image);
               const gradient =
                 COLOR_PALETTE[(product.category_order - 1) % COLOR_PALETTE.length] ??
                 "from-amber-50 to-yellow-50";
@@ -205,22 +206,22 @@ export default async function HomePage() {
                   className="bg-white overflow-hidden hover:shadow-md transition-all duration-300 group border border-[#1C0E08]/08 hover:border-[#B8914A]/40"
                 >
                   <Link href={`/productos/${product.slug}`} className="block">
-                    <div className={`relative h-44 bg-gradient-to-br ${gradient}`}>
+                    <div className={`relative ${labeled ? "aspect-square" : "h-44"} bg-gradient-to-br ${gradient}`}>
                       <Image
                         src={product.cover_image ?? productImages(product.slug, [])[0] ?? "/product_image_not_found.webp"}
                         alt={product.name}
                         fill
                         sizes="(max-width: 640px) 100vw, 25vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className={labeled ? "object-contain" : "object-cover group-hover:scale-105 transition-transform duration-500"}
                       />
                       {product.promotional_price != null && (
                         <span className="absolute top-3 right-3 bg-[#B8914A] text-white text-[9px] font-semibold px-2 py-0.5 tracking-wide z-10 uppercase">
                           Oferta
                         </span>
                       )}
-                      <span className="absolute bottom-2 left-2 text-[8px] text-white/80 bg-black/35 px-2 py-0.5 z-10">
+                      {!labeled && <span className="absolute bottom-2 left-2 text-[8px] text-white/80 bg-black/35 px-2 py-0.5 z-10">
                         Imagen referencial
-                      </span>
+                      </span>}
                     </div>
                   </Link>
                   <div className="p-5 border-t border-[#1C0E08]/05">

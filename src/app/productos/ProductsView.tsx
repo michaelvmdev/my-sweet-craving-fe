@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isLabeledPhoto } from "@/lib/product-images";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -47,6 +48,7 @@ function ProductCard({ product }: { product: Product }) {
       ? product.images
       : ["/product_image_not_found.webp"];
   const [idx, setIdx] = useState(0);
+  const labeled = isLabeledPhoto(imgs[idx]);
 
   const prev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -65,7 +67,7 @@ function ProductCard({ product }: { product: Product }) {
     <div className="bg-white overflow-hidden hover:shadow-md transition-all duration-300 group border border-[#1C0E08]/08 hover:border-[#B8914A]/40 flex flex-col">
       {/* Carrusel */}
       <Link href={`/productos/${product.slug}`} className="block">
-        <div className={`relative h-48 overflow-hidden bg-gradient-to-br ${gradient}`}>
+        <div className={`relative ${labeled ? "aspect-square" : "h-48"} overflow-hidden bg-gradient-to-br ${gradient}`}>
           <Image
             src={imgs[idx]}
             alt={product.name}
@@ -122,9 +124,9 @@ function ProductCard({ product }: { product: Product }) {
               Oferta
             </span>
           )}
-          <span className="absolute bottom-2 left-2 text-[8px] text-white/80 bg-black/35 px-2 py-0.5 z-10">
+          {!labeled && <span className="absolute bottom-2 left-2 text-[8px] text-white/80 bg-black/35 px-2 py-0.5 z-10">
             Imagen referencial
-          </span>
+          </span>}
         </div>
       </Link>
 
