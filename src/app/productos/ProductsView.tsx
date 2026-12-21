@@ -67,7 +67,7 @@ function ProductCard({ product }: { product: Product }) {
     <div className="bg-white overflow-hidden hover:shadow-md transition-all duration-300 group border border-[#1C0E08]/08 hover:border-[#B8914A]/40 flex flex-col">
       {/* Carrusel */}
       <Link href={`/productos/${product.slug}`} className="block">
-        <div className={`relative ${labeled ? "aspect-square" : "h-48"} overflow-hidden bg-gradient-to-br ${gradient}`}>
+        <div className={`relative aspect-square overflow-hidden bg-gradient-to-br ${gradient}`}>
           <Image
             src={imgs[idx]}
             alt={product.name}
@@ -120,7 +120,7 @@ function ProductCard({ product }: { product: Product }) {
             </span>
           )}
           {product.promotional_price != null && (
-            <span className="absolute top-3 right-3 bg-[#1C0E08] text-white text-[9px] font-semibold px-2 py-0.5 uppercase tracking-wide z-10">
+            <span className={`absolute left-3 ${product.featured ? "top-9" : "top-3"} bg-[#1C0E08] text-white text-[9px] font-semibold px-2 py-0.5 uppercase tracking-wide z-10`}>
               Oferta
             </span>
           )}
@@ -198,7 +198,7 @@ function ProductCard({ product }: { product: Product }) {
 function Skeleton() {
   return (
     <div className="bg-white overflow-hidden border border-[#1C0E08]/08 animate-pulse">
-      <div className="h-48 bg-[#F4EEE6]" />
+      <div className="aspect-square bg-[#F4EEE6]" />
       <div className="p-5 space-y-3">
         <div className="h-2.5 bg-[#1C0E08]/06 w-1/3" />
         <div className="h-4 bg-[#1C0E08]/06 w-2/3" />
