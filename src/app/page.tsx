@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import pool from "@/lib/db";
+import { listCatalogCategories } from "@/lib/catalog-categories";
 import { isLabeledPhoto, productImages } from "@/lib/product-images";
 
 const WA_BASE = "https://wa.me/51967636632";
@@ -59,7 +60,7 @@ const ABOUT_VALUES = [
 ];
 
 export default async function HomePage() {
-  const [featuredRes, categoriesRes] = await Promise.all([
+  const [featuredRes, categories] = await Promise.all([
     pool.query(`
       SELECT
         p.product_id          AS id,
@@ -83,16 +84,10 @@ export default async function HomePage() {
       ORDER BY p.sort_order
       LIMIT 4
     `),
-    pool.query(`
-      SELECT category_slug AS id, category_name AS name, category_icon AS icon
-      FROM categories
-      WHERE category_active = TRUE
-      ORDER BY sort_order
-    `),
+    listCatalogCategories(),
   ]);
 
   const featuredProducts = featuredRes.rows;
-  const categories       = categoriesRes.rows;
 
   return (
     <>
@@ -159,7 +154,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-3 gap-4 text-center">
             {[
               { value: "100%",    label: "Artesanal" },
-              { value: `${categories.length}+`, label: "Categorías" },
+              { value: categories.length, label: "Categorías" },
               { value: "★ 5.0",  label: "Calidad" },
             ].map((stat) => (
               <div key={stat.label}>

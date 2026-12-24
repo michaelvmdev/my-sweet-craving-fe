@@ -213,7 +213,7 @@ export default function ProductsView() {
   const searchParams = useSearchParams();
   const initialCategory = searchParams.get("categoria") ?? "all";
 
-  const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const [selectedCategory, setActiveCategory] = useState(initialCategory);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -229,6 +229,9 @@ export default function ProductsView() {
     });
   }, []);
 
+  const activeCategory = categories.some(cat => cat.id === selectedCategory)
+    ? selectedCategory
+    : "all";
   const filtered =
     activeCategory === "all"
       ? products
