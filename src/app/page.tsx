@@ -201,16 +201,16 @@ export default async function HomePage() {
                   className="bg-white overflow-hidden hover:shadow-md transition-all duration-300 group border border-[#1C0E08]/08 hover:border-[#B8914A]/40"
                 >
                   <Link href={`/productos/${product.slug}`} className="block">
-                    <div className={`relative ${labeled ? "aspect-square" : "h-44"} bg-gradient-to-br ${gradient}`}>
+                    <div className={`relative aspect-square overflow-hidden bg-gradient-to-br ${gradient}`}>
                       <Image
                         src={product.cover_image ?? productImages(product.slug, [])[0] ?? "/product_image_not_found.webp"}
                         alt={product.name}
                         fill
-                        sizes="(max-width: 640px) 100vw, 25vw"
-                        className={labeled ? "object-contain" : "object-cover group-hover:scale-105 transition-transform duration-500"}
+                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                        className="object-cover"
                       />
                       {product.promotional_price != null && (
-                        <span className="absolute top-3 right-3 bg-[#B8914A] text-white text-[9px] font-semibold px-2 py-0.5 tracking-wide z-10 uppercase">
+                        <span className="absolute top-3 left-3 bg-[#B8914A] text-white text-[9px] font-semibold px-2 py-0.5 tracking-wide z-10 uppercase">
                           Oferta
                         </span>
                       )}
