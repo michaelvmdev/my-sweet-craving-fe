@@ -3,11 +3,11 @@ import Image from "next/image";
 import DinnerCards from "@/components/DinnerCards";
 import styles from "./anionuevo.module.css";
 
-const flyer = "/cenas-anionuevo.png";
+const flyer = "/cenas-anionuevo-6.png";
 
 export const metadata: Metadata = {
   title: "Cenas de Año Nuevo",
-  description: "Elige tu cena de Año Nuevo en Mi Dulce Antojo. Cuatro opciones de pollo al horno o asado con guarniciones para pedir por WhatsApp.",
+  description: "Elige entre seis cenas de Año Nuevo con pollo al horno, asado, lechón o pavo y haz tu pedido por WhatsApp en Mi Dulce Antojo.",
 };
 
 export default function NewYearPage() {
@@ -23,11 +23,11 @@ export default function NewYearPage() {
               Cenas de <em className="block text-[#ffdb96]">Año Nuevo</em>
             </h1>
             <p className="max-w-md mx-auto md:mx-0 mt-6 text-base lg:text-lg leading-relaxed">
-              Despide el año en familia. Elige pollo al horno o asado con tus guarniciones favoritas y haz tu pedido por WhatsApp.
+              Despide el año en familia. Elige pollo al horno, asado, lechón o pavo y haz tu pedido por WhatsApp.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5 justify-center md:justify-start text-sm font-semibold">
               <a href="#cenas" className="bg-[#ffdb96] text-[#0a1c3c] hover:bg-[#ffe9bc] rounded-full px-6 py-3.5">
-                Ver las 4 cenas <span aria-hidden="true">↓</span>
+                Ver las 6 cenas <span aria-hidden="true">↓</span>
               </a>
               <a href={flyer} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                 Ampliar flyer ↗
@@ -35,7 +35,7 @@ export default function NewYearPage() {
             </div>
           </div>
           <a href={flyer} target="_blank" rel="noopener noreferrer" className="mx-auto block max-w-[416px] md:rotate-2 rounded-2xl border-2 border-[#ffe0a1] overflow-hidden shadow-2xl">
-            <Image src={flyer} width={1199} height={1312} sizes="(max-width: 480px) 90vw, 416px" priority alt="Abrir flyer de las cuatro cenas de Año Nuevo de Mi Dulce Antojo" />
+            <Image src={flyer} width={1024} height={1536} sizes="(max-width: 480px) 90vw, 416px" priority alt="Abrir flyer de las seis cenas de Año Nuevo de Mi Dulce Antojo" />
           </a>
         </div>
       </section>
