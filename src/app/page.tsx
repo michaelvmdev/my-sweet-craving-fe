@@ -191,7 +191,8 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {featuredProducts.map((product) => {
-              const labeled = isLabeledPhoto(product.cover_image);
+              const cover = productImages(product.slug, product.cover_image ? [product.cover_image] : [])[0];
+              const labeled = isLabeledPhoto(cover);
               const gradient =
                 COLOR_PALETTE[(product.category_order - 1) % COLOR_PALETTE.length] ??
                 "from-amber-50 to-yellow-50";
@@ -203,7 +204,7 @@ export default async function HomePage() {
                   <Link href={`/productos/${product.slug}`} className="block">
                     <div className={`relative aspect-square overflow-hidden bg-gradient-to-br ${gradient}`}>
                       <Image
-                        src={product.cover_image ?? productImages(product.slug, [])[0] ?? "/product_image_not_found.webp"}
+                        src={cover ?? "/product_image_not_found.webp"}
                         alt={product.name}
                         fill
                         sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
