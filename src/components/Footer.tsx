@@ -44,6 +44,7 @@ export default function Footer() {
                 { href: "/nosotros", label: "Quiénes Somos" },
                 { href: "/productos", label: "Productos" },
                 { href: "/navidad", label: "Navidad" },
+                { href: "/anionuevo", label: "Año Nuevo" },
                 { href: "/contacto", label: "Contacto" },
               ].map((link) => (
                 <li key={link.href}>

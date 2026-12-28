@@ -3,9 +3,12 @@
 import { usePathname } from "next/navigation";
 
 export default function WhatsAppFloat() {
-  const message = usePathname() === "/navidad"
-    ? "¡Hola! Me gustaría consultar las cenas navideñas."
-    : "Hola! Me gustaría hacer un pedido de postres.";
+  const messages: Record<string, string> = {
+    "/navidad": "¡Hola! Me gustaría consultar las cenas navideñas.",
+    "/anionuevo": "¡Hola! Me gustaría consultar las cenas de Año Nuevo.",
+  };
+  const pathname = usePathname();
+  const message = messages[pathname] ?? "Hola! Me gustaría hacer un pedido de postres.";
 
   return (
     <a
@@ -13,7 +16,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
-      className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full shadow-lg flex items-center justify-center hover:bg-[#1da851] hover:scale-110 transition-all duration-300"
+      className={`fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full shadow-lg ${pathname === "/anionuevo" ? "hidden md:flex" : "flex"} items-center justify-center hover:bg-[#1da851] hover:scale-110 transition-all duration-300`}
     >
       <svg
         className="w-7 h-7 text-white"

@@ -1,0 +1,17 @@
+.hero {
+  --firework-position: 110% -70px;
+  color: #fff9e9;
+  background:
+    url("/destellos.svg") no-repeat var(--firework-position) / clamp(230px, 32vw, 540px),
+    url("/destellos.svg") no-repeat -110px 115% / clamp(200px, 23vw, 380px),
+    radial-gradient(circle at 10px 30px, #ffde9940 1px, transparent 2px) 0 0 / 77px 113px,
+    radial-gradient(circle at 70px 48px, #fff5d94a 1px, transparent 1.8px) 0 0 / 129px 83px,
+    radial-gradient(ellipse at 68% 38%, #214579, #091b3c 62%, #040e24);
+  border-bottom: 4px solid #d9ab60;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    --firework-position: right -90px top -95px;
+  }
+}

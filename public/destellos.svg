@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-160 -160 320 320">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe5a0" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffbc50" stop-opacity="0"/>
+    </radialGradient>
+    <g id="rays" stroke="#ffdc88" stroke-linecap="round" fill="none">
+      <path d="M0-10V-95m0-6v-8m0-6v-2M2-14l18-61m2-7 1-4M4-12l49-95m4-8 3-6" stroke-dasharray="1 3 2 4 17 3"/>
+      <path d="M3-20l16-89M10-15l31-32" opacity=".6"/>
+      <path d="M0-124v4m-2-2h4M68-130v3m-1.5-1.5h3" stroke-width="2"/>
+    </g>
+    <g id="quarter">
+      <use href="#rays"/><use href="#rays" transform="rotate(30) scale(.76)"/>
+      <use href="#rays" transform="rotate(60) scale(.94)"/>
+    </g>
+  </defs>
+  <circle r="52" fill="url(#glow)"/>
+  <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+</svg>

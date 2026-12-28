@@ -10,6 +10,7 @@ const navLinks = [
   { href: "/nosotros", label: "Quiénes Somos" },
   { href: "/productos", label: "Productos" },
   { href: "/navidad", label: "Navidad" },
+  { href: "/anionuevo", label: "Año Nuevo" },
   { href: "/contacto", label: "Contacto" },
 ];
 
@@ -42,7 +43,7 @@ export default function Header() {
                 <circle cx="16" cy="23" r="4.5" />
               </g>
             </svg>
-            <div className="hidden sm:block">
+            <div className="hidden sm:block md:hidden lg:block">
               <p className="font-serif text-lg font-medium text-[#1C0E08] leading-tight">
                 Mi Dulce Antojo
               </p>
@@ -53,7 +54,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-3 lg:gap-8">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
